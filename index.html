@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스튜디오IDT | 광주 영상 제작</title>
+<meta name="description" content="스튜디오IDT는 광주에서 홍보영상, 행사 스케치, 스팟영상, VJ 오퍼레이팅과 현장 중계를 맡는 미디어 콘텐츠 제작사입니다.">
+<link rel="canonical" href="https://www.studioidt.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="스튜디오IDT">
+<meta property="og:title" content="스튜디오IDT | 광주 영상 제작">
+<meta property="og:description" content="홍보영상, 행사 영상, 현장 VJ와 중계까지. 기획부터 촬영, 편집, 행사 당일 운영까지 한 팀이 합니다.">
+<meta property="og:url" content="https://www.studioidt.io/">
+<meta property="og:image" content="https://www.studioidt.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B3558">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&display=swap">
+<style>
+:root{
+  --black:#0A0A0A;
+  --navy:#1B3558;
+  --white:#FFFFFF;
+  --green:#1FBF75;
+  --green-ink:#12804F;
+  --soft:#F3F4F6;
+  --mute:#6B7280;
+  --line:#DADDE2;
+  --kr:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Archivo","Pretendard Variable",sans-serif;
+  --pad:clamp(20px,4.5vw,64px);
+  --head:88px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--kr);font-size:17px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+[data-view][hidden]{display:none}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--head)}
+.top img{height:52px;width:auto}
+.top nav{display:flex;gap:clamp(18px,4vw,56px)}
+.top nav a{text-decoration:none;font-weight:700;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current="page"]{border-color:var(--black)}
+
+/* 홈: 첫 화면 */
+.hero{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:40px;padding-bottom:96px}
+.hero h1{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(50px,14.5vw,236px);line-height:.9;letter-spacing:-.045em;color:var(--navy);margin-left:-.04em;white-space:nowrap}
+.hero p{margin-top:clamp(18px,2.4vw,36px);font-size:clamp(18px,1.7vw,24px);font-weight:700;line-height:1.5}
+.down{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;text-decoration:none}
+.down::before{content:"";width:4px;height:28px;background:var(--green)}
+
+/* 홈: 검은 화면 */
+.state{background:var(--black);color:var(--white);min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;overflow:hidden;--p:0}
+.state b{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(44px,9vw,150px);line-height:1;letter-spacing:-.03em;padding:0 var(--pad);will-change:transform}
+.state .w1{align-self:end;transform:translateX(calc(var(--p) * -9vw))}
+.state .w3{align-self:start;justify-self:end;transform:translateX(calc(var(--p) * 9vw))}
+.state .mid{padding:clamp(40px,6vw,88px) var(--pad);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,80px);align-items:center}
+.state .w2{padding:0;color:var(--green)}
+.state p{font-size:clamp(17px,1.5vw,22px);font-weight:600;line-height:1.75;max-width:30em}
+
+/* 홈: 프로젝트 넘겨 보기 */
+.reel{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.reel-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.reel h2,.cta h2{font-size:clamp(26px,3vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border:2px solid var(--black);background:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer;color:var(--black)}
+.arrows button:hover{background:var(--black);color:var(--white)}
+.track{display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 var(--pad) 12px;scroll-padding-left:var(--pad);scrollbar-width:thin}
+.track li{flex:0 0 clamp(250px,27vw,400px);scroll-snap-align:start;min-width:0;list-style:none}
+.poster{position:relative;display:block;aspect-ratio:3/4;background:var(--black);overflow:hidden;color:var(--white);text-decoration:none}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.92) 70%)}
+.poster .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;background:var(--green);color:var(--black);margin-bottom:10px}
+.poster h3{font-size:clamp(18px,1.5vw,22px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.poster .who{margin-top:8px;font-size:14px;line-height:1.5;color:#D6D9DE}
+.more{display:inline-block;margin-top:36px;font-weight:700;text-decoration:none;padding:14px 28px;border:2px solid var(--black)}
+.more:hover{background:var(--black);color:var(--white)}
+
+/* 문의 유도 */
+.cta{border-top:1px solid var(--line)}
+.cta[hidden]{display:none}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:17px;padding:16px 32px;background:var(--navy);color:var(--white);border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--black)}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* 안쪽 화면 공통 */
+.page{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(64px,8vw,120px)}
+.page h1{font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.page .sub{margin-top:10px;font-size:clamp(17px,1.5vw,21px);max-width:34em}
+.page h2{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.block{margin-top:clamp(48px,6vw,96px)}
+
+/* 소개 */
+.idt{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.idt li{border:clamp(5px,.6vw,8px) solid var(--navy);padding:clamp(18px,2.2vw,32px);min-height:clamp(220px,24vw,340px);display:flex;flex-direction:column;justify-content:space-between}
+.idt b{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(72px,11vw,170px);line-height:.85;color:var(--navy)}
+.idt strong{display:block;font-size:clamp(18px,1.6vw,22px)}
+.idt p{margin-top:6px;font-size:16px;color:#33373E}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.two p{max-width:34em}
+.two p + p{margin-top:1.1em}
+.plain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 32px}
+.plain li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+.find{margin:0}
+.find div{display:grid;grid-template-columns:110px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.find dt{color:var(--mute)}
+.find dd{margin:0;font-weight:600}
+
+/* 프로젝트 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
+.filters button{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.count{font-size:15px;color:var(--mute);margin-bottom:18px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,16px)}
+.grid li[hidden]{display:none}
+.earlier ul{list-style:none;margin:20px 0 0;padding:0;columns:3 260px;column-gap:40px;font-size:15px}
+.earlier li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.earlier li span{color:var(--mute);flex:none;text-align:right}
+
+/* 문의 */
+.ask{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px)}
+form h2{padding-bottom:14px;border-bottom:2px solid var(--black);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+form h2 small{font-size:14px;font-weight:500;color:var(--mute)}
+form h2.next{margin-top:56px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:12px 0}
+.row.top-al{align-items:start}
+.row label{font-weight:600;font-size:16px}
+.row label i{font-style:normal;color:#C62828;margin-left:3px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--black);background:var(--soft);border:1px solid transparent;border-radius:0;padding:13px 14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--black);background:var(--white)}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.agree{margin-top:28px;padding:18px 20px;background:var(--soft);font-size:15px}
+.agree label{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
+.agree input{width:20px;height:20px;accent-color:var(--navy)}
+.agree p{margin-top:8px;color:#33373E}
+.err{margin-top:14px;font-size:15px;color:#C62828;font-weight:600}
+.send{margin-top:20px}
+.done{margin-top:24px;border:2px solid var(--black);padding:22px 24px}
+.done[hidden]{display:none}
+.done pre{margin:12px 0 14px;white-space:pre-wrap;font:inherit;font-size:15px;color:#33373E;border-left:4px solid var(--green);padding-left:14px}
+.done button{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;background:var(--white);border:2px solid var(--black);cursor:pointer}
+.side h2{font-size:clamp(26px,2.6vw,36px)}
+.side dl{margin:24px 0 0}
+.side dt{font-size:14px;color:var(--mute);margin-top:20px}
+.side dd{margin:2px 0 0;font-weight:600;font-size:18px}
+.side a{text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* 바닥 */
+footer{background:var(--black);color:#C9CDD3;font-size:14px;padding:clamp(40px,5vw,64px) 0}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,96px)}
+footer b{font-family:var(--en);font-style:italic;font-weight:800;font-size:28px;color:var(--white);letter-spacing:-.02em}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px}
+footer nav a{color:var(--white);font-weight:700;font-size:15px;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  :root{--head:68px}
+  .top img{height:38px}
+  .top nav a{font-size:15px}
+  .state .mid{grid-template-columns:1fr}
+  .idt,.two,.ask,footer .wrap{grid-template-columns:1fr}
+  .idt li{min-height:0;gap:20px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .reel-head .arrows{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .state .w1,.state .w3{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#home" aria-label="스튜디오IDT 홈"><img src="img/logo.png" alt="STUDIO IDT, Media Contents Making Company"></a>
+    <nav aria-label="주 메뉴">
+      <a href="#home" data-nav="home">홈</a>
+      <a href="#about" data-nav="about">소개</a>
+      <a href="#project" data-nav="project">프로젝트</a>
+      <a href="#contact" data-nav="contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 홈 -->
+  <div data-view="home">
+    <section class="hero wrap">
+      <h1>STUDIO IDT</h1>
+      <p>아이디어를 영상으로 만드는<br>광주의 미디어 콘텐츠 제작사, 스튜디오IDT입니다</p>
+      <a class="down" href="#home" id="down">아래로 내려 보기</a>
+    </section>
+
+    <section class="state" id="state">
+      <b class="w1">Idea</b>
+      <div class="mid">
+        <b class="w2">Design</b>
+        <p>클라이언트가 원하는 아이디어를 제시하고, 보는 사람이 끌리도록 디자인하고, 메시지가 분명히 남도록 생각합니다. 기획부터 촬영, 편집, 행사 당일 운영까지 한 팀이 합니다.</p>
+      </div>
+      <b class="w3">Thinking</b>
+    </section>
+
+    <section class="reel">
+      <div class="wrap reel-head">
+        <h2>최근 프로젝트</h2>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="이전 프로젝트">‹</button>
+          <button type="button" id="next" aria-label="다음 프로젝트">›</button>
+        </div>
+      </div>
+      <ul class="track" id="track" tabindex="0" aria-label="최근 프로젝트 목록, 좌우 화살표 키로 넘길 수 있습니다"></ul>
+      <div class="wrap"><a class="more" href="#project">프로젝트 더 보기</a></div>
+    </section>
+  </div>
+
+  <!-- 소개 -->
+  <div data-view="about" hidden>
+    <section class="page wrap">
+      <h1>회사소개</h1>
+      <p class="sub">콘텐츠부터 클라이언트, 제작사, 소비자까지 고려하는 종합 미디어 콘텐츠 제작 회사입니다</p>
+
+      <ul class="idt">
+        <li><b>I</b><div><strong>Idea</strong><p>클라이언트가 원하는 아이디어를 제시합니다.</p></div></li>
+        <li><b>D</b><div><strong>Design</strong><p>보는 사람들이 매력적으로 느끼도록 디자인합니다.</p></div></li>
+        <li><b>T</b><div><strong>Thinking</strong><p>콘텐츠에 담긴 메시지가 분명하게 전해지도록 구성합니다.</p></div></li>
+      </ul>
+
+      <div class="block two">
+        <h2>미디어 콘텐츠의 바다에서</h2>
+        <div>
+          <p>우리는 미디어 콘텐츠의 바다 속에서 헤엄치고 있습니다. 눈을 뜨고 감을 때까지, 혹은 잠을 자면서도 미디어 콘텐츠의 파도 속에서 살고 있습니다. 다양한 미디어 콘텐츠를 통해 우리는 많은 가치를 만들어 내고, 찾아가고 있습니다.</p>
+          <p>스튜디오IDT는 생각하고 또 생각해서, 가장 알맞은 해결책을 콘텐츠로 내놓는 기업이 되겠습니다.</p>
+        </div>
+      </div>
+
+      <div class="block two">
+        <h2>하는 일</h2>
+        <ul class="plain">
+          <li>홍보영상</li><li>행사 스케치·결과 영상</li><li>스팟영상·타이틀 루핑</li><li>VJ 오퍼레이팅·현장 중계</li><li>애니메이션·모션그래픽</li><li>AI 영상 콘텐츠</li><li>사진 촬영</li>
+        </ul>
+      </div>
+
+      <div class="block two">
+        <h2>함께한 곳</h2>
+        <ul class="plain">
+          <li>한국콘텐츠진흥원</li><li>광주관광공사</li><li>국립정신건강센터</li><li>5.18민주화운동기록관</li><li>나주시</li><li>광주 동구</li><li>엔젤투자협회</li><li>이노뎁(주)</li><li>이투데이</li><li>조선대학교</li><li>광주대학교</li><li>목포대학교</li>
+        </ul>
+      </div>
+
+      <div class="block two">
+        <h2>찾아오시는 길</h2>
+        <dl class="find">
+          <div><dt>주소</dt><dd>광주광역시 동구 지산동 694</dd></div>
+          <div><dt>전화번호</dt><dd><a href="tel:010-7226-5525">010-7226-5525</a></dd></div>
+          <div><dt>메일주소</dt><dd><a href="mailto:studioidt@naver.com">studioidt@naver.com</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- 프로젝트 -->
+  <div data-view="project" hidden>
+    <section class="page wrap">
+      <h1>프로젝트</h1>
+      <p class="sub">스튜디오IDT의 프로젝트를 만나보세요</p>
+
+      <div class="filters" role="group" aria-label="프로젝트 종류">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="홍보영상" aria-pressed="false">홍보영상</button>
+        <button type="button" data-f="행사 스케치" aria-pressed="false">행사 스케치</button>
+        <button type="button" data-f="스팟·타이틀" aria-pressed="false">스팟·타이틀</button>
+        <button type="button" data-f="VJ·중계" aria-pressed="false">VJ·중계</button>
+        <button type="button" data-f="AI·애니메이션" aria-pressed="false">AI·애니메이션</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+
+      <div class="block earlier">
+        <h2>2021–2024년 프로젝트</h2>
+        <ul>
+          <li>제20회 광주 추억의 충장축제 결과 영상 <span>충장축제</span></li>
+          <li>충장축제 글로벌 공모 영상 <span>충장축제</span></li>
+          <li>충장축제 스팟영상 <span>충장축제</span></li>
+          <li>관광 홍보영상 <span>광주 동구</span></li>
+          <li>장애인 친화도시 비전선포식 <span>광주 동구</span></li>
+          <li>제24회 무안연꽃축제 <span>무안군</span></li>
+          <li>제27회 남도음식문화큰잔치 <span>여수시</span></li>
+          <li>2021 목포항구축제 <span>목포시</span></li>
+          <li>신문방송학과 홍보 영상 <span>조선대학교</span></li>
+          <li>달빛동맹 스케치 <span>조선대학교</span></li>
+          <li>식품공학과 홍보 영상 <span>목포대학교</span></li>
+          <li>학습오름공동체 성과공유회 <span>광주대학교</span></li>
+          <li>특강위크 스케치 <span>안양대학교</span></li>
+          <li>청주프 스케치 <span>광주청소년삶디자인센터</span></li>
+          <li>광주 패션의 중심 <span>양동시장</span></li>
+          <li>런칭 기념 네이버 쇼핑라이브 <span>마리나비</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- 문의 -->
+  <div data-view="contact" hidden>
+    <section class="page wrap">
+      <h1>프로젝트 문의</h1>
+      <p class="sub">스튜디오IDT와 함께 프로젝트를 시작해 보세요</p>
+
+      <div class="ask">
+        <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <p class="trap"><label>이 칸은 비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <h2>기본 정보 <small><span style="color:#C62828">*</span> 필수 입력</small></h2>
+          <div class="row"><label for="f-org">회사·기관명<i>*</i></label><input type="text" id="f-org" name="org" autocomplete="organization" required></div>
+          <div class="row"><label for="f-name">담당자명<i>*</i></label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+          <div class="row"><label for="f-tel">연락처<i>*</i></label><input type="tel" id="f-tel" name="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+          <div class="row"><label for="f-mail">이메일<i>*</i></label><input type="email" id="f-mail" name="mail" autocomplete="email" required></div>
+
+          <h2 class="next">프로젝트 정보</h2>
+          <div class="row"><label for="f-kind">문의 유형<i>*</i></label>
+            <select id="f-kind" name="kind">
+              <option>홍보영상</option><option>행사 스케치·결과 영상</option><option>스팟영상·타이틀</option><option>VJ·현장 중계</option><option>AI·애니메이션</option><option>기타</option>
+            </select></div>
+          <div class="row"><label for="f-when">예상 일정</label><input type="text" id="f-when" name="when" placeholder="예: 3월 말 행사, 4월 초 납품"></div>
+          <div class="row"><label for="f-budget">예산</label>
+            <select id="f-budget" name="budget">
+              <option>미정</option><option>500만 원 이하</option><option>500만~1,000만 원</option><option>1,000만~3,000만 원</option><option>3,000만 원 이상</option>
+            </select></div>
+          <div class="row top-al"><label for="f-body">프로젝트 내용<i>*</i></label><textarea id="f-body" name="body" required></textarea></div>
+
+          <div class="agree">
+            <label><input type="checkbox" id="f-agree" name="agree" value="동의"> 개인정보 수집·이용 동의 (필수)</label>
+            <p>회사·기관명, 담당자명, 연락처, 이메일을 문의에 답하는 데에만 쓰고, 답변을 마친 뒤 1년이 지나면 지웁니다.</p>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn send" type="submit">보내기</button>
+
+          <div class="done" id="done" hidden>
+            <p id="done-msg"></p>
+            <pre id="preview"></pre>
+            <button type="button" id="copy">내용 복사</button>
+          </div>
+        </form>
+
+        <aside class="side">
+          <h2>궁금하신 점이 있으신가요?</h2>
+          <dl>
+            <dt>메일</dt><dd><a href="mailto:studioidt@naver.com">studioidt@naver.com</a></dd>
+            <dt>전화</dt><dd><a href="tel:010-7226-5525">010-7226-5525</a></dd>
+            <dt>주소</dt><dd>광주광역시 동구 지산동 694</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta" id="cta">
+    <div class="wrap">
+      <h2>스튜디오IDT와 함께할 프로젝트가 있으신가요?</h2>
+      <a class="btn" href="#contact">프로젝트 문의하기</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>STUDIO IDT</b>
+    <div>
+      <nav aria-label="바닥 메뉴">
+        <a href="#about">회사소개</a>
+        <a href="#project">프로젝트</a>
+        <a href="#contact">프로젝트 문의</a>
+      </nav>
+      <div>광주광역시 동구 지산동 694</div>
+      <div>© STUDIO IDT</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WORKS=[
+ {t:"2025 K콘텐츠 엑스포 사우디아라비아 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.07.22 ~ 2025.07.24",i:"p14_2",k:["VJ·중계"]},
+ {t:"2025 K콘텐츠 엑스포 튀르키예 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.08.03 ~ 2025.08.05",i:"p15_2",k:["VJ·중계"]},
+ {t:"김대중컨벤션센터 20주년 기념식",c:"광주관광공사",w:"2025.10",i:"p19_1",k:["스팟·타이틀","AI·애니메이션","VJ·중계"]},
+ {t:"2025 국가 정신건강 인식개선 캠페인 ‘마주해요’",c:"국립정신건강센터",w:"2025.10 ~ 2025.11",i:"p20_2",k:["AI·애니메이션","VJ·중계","행사 스케치"]},
+ {t:"이노뎁(주) 프로젝트 영상",c:"이노뎁(주)",w:"2025.01 ~ 2025.04",i:"p10_1",k:["홍보영상"]},
+ {t:"‘증인: 국경을 넘어’ 전시 홍보영상",c:"5.18민주화운동기록관",w:"2025.05",i:"p11_1",k:["홍보영상","행사 스케치"]},
+ {t:"2025 광주 에이스페어 스팟영상",c:"광주관광공사",w:"2025.07",i:"p13_1",k:["스팟·타이틀"]},
+ {t:"2025 나주 글로벌 에너지 포럼",c:"나주시",w:"2025.09 ~ 2025.10",i:"p17_1",k:["스팟·타이틀","행사 스케치"]},
+ {t:"제11회 부산 창업 아이디어 경진대회",c:"엔젤투자협회",w:"2025.08 ~ 2025.10",i:"p16_1",k:["홍보영상","행사 스케치","VJ·중계"]},
+ {t:"이투데이 창립 15주년 오프닝 영상",c:"이투데이",w:"2025.10",i:"p18_1",k:["스팟·타이틀"]},
+ {t:"2025 반얀트리 호텔 풀파티",c:"유피라운지",w:"2025.05",i:"p12_2",k:["홍보영상","행사 스케치"]}
+];
+const $=s=>document.querySelector(s);
+const poster=(w,eager)=>`<div class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">
+  <div class="cap"><span class="chip">${w.k[0]}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></div>`;
+$('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
+$('#grid').innerHTML=WORKS.map(w=>`<li data-k="${w.k.join('|')}">${poster(w,false)}</li>`).join('');
+
+/* 프로젝트 종류 고르기 */
+function filter(f){
+  let n=0;
+  document.querySelectorAll('#grid li').forEach(c=>{const on=f==='all'||c.dataset.k.split('|').includes(f);c.hidden=!on;if(on)n++;});
+  $('#count').textContent=(f==='all'?'전체':f)+' '+n+'편';
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+}
+$('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f);});
+filter('all');
+
+/* 홈의 프로젝트 넘기기 */
+const track=$('#track');
+const step=d=>track.scrollBy({left:d*(track.querySelector('li').offsetWidth+16),behavior:'smooth'});
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+
+/* 화면 바꾸기: #home, #about, #project, #contact */
+const TITLES={home:'스튜디오IDT | 광주 영상 제작',about:'회사소개 | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
+function route(){
+  const v=TITLES[location.hash.slice(1)]?location.hash.slice(1):'home';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#cta').hidden=v==='contact';
+  document.title=TITLES[v];
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* 홈: 아래로 내려 보기, 검은 화면의 글자 움직임 */
+const state=$('#state');
+$('#down').addEventListener('click',e=>{e.preventDefault();state.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+let tick=false;
+addEventListener('scroll',()=>{
+  if(tick||state.offsetParent===null)return;tick=true;
+  requestAnimationFrame(()=>{
+    const r=state.getBoundingClientRect();
+    const p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));
+    state.style.setProperty('--p',p.toFixed(3));tick=false;
+  });
+},{passive:true});
+
+/* 문의 보내기 */
+const form=$('#form'),err=$('#err'),done=$('#done'),preview=$('#preview'),doneMsg=$('#done-msg'),sendBtn=form.querySelector('.send');
+/* Netlify에 올라가 있을 때만 바로 전송하고, 그 밖(GitHub Pages 포함)에서는 메일 앱을 엽니다. */
+const LIVE=/\.netlify\.app$/.test(location.hostname);
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fd=new FormData(form),v=Object.fromEntries(fd);
+  const miss=[];
+  if(!v.org.trim())miss.push('회사·기관명');
+  if(!v.name.trim())miss.push('담당자명');
+  if(!v.tel.trim())miss.push('연락처');
+  if(!/^\S+@\S+\.\S+$/.test(v.mail.trim()))miss.push('이메일');
+  if(!v.body.trim())miss.push('프로젝트 내용');
+  if(miss.length){err.textContent='다음 항목을 적어 주세요: '+miss.join(', ');done.hidden=true;return;}
+  if(!v.agree){err.textContent='개인정보 수집·이용에 동의해 주세요.';done.hidden=true;return;}
+  err.textContent='';
+  const subject='[프로젝트 문의] '+v.kind+' / '+v.org.trim();
+  const body='회사·기관명: '+v.org.trim()+'\n담당자명: '+v.name.trim()+'\n연락처: '+v.tel.trim()+'\n이메일: '+v.mail.trim()+'\n문의 유형: '+v.kind+'\n예상 일정: '+(v.when.trim()||'미정')+'\n예산: '+v.budget+'\n\n'+v.body.trim();
+  preview.textContent='제목: '+subject+'\n\n'+body;
+  if(LIVE){
+    sendBtn.disabled=true;
+    try{
+      if(!fd.has('form-name'))fd.set('form-name','contact');
+      fd.set('subject',subject);
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
+      if(!r.ok)throw new Error(r.status);
+      doneMsg.textContent='문의를 보냈습니다. 적어 주신 연락처로 답을 드리겠습니다.';
+      done.hidden=false;form.reset();sendBtn.disabled=false;return;
+    }catch(_){sendBtn.disabled=false;}
+  }
+  doneMsg.textContent=(LIVE?'바로 보내지 못했습니다. ':'')+'메일 앱에 아래 내용이 채워져 열립니다. 메일 앱에서 보내기를 누르면 전송됩니다. 열리지 않으면 내용을 복사해 studioidt@naver.com으로 보내 주세요.';
+  done.hidden=false;
+  const a=document.createElement('a');
+  a.href='mailto:studioidt@naver.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  a.click();
+});
+$('#copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(preview.textContent);e.target.textContent='복사했습니다';}
+  catch(_){e.target.textContent='복사가 막혔습니다. 직접 선택해 복사해 주세요';}
+});
+</script>
+</body>
+</html>
