@@ -94,7 +94,8 @@ button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .player-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--black);font-weight:700}
 .poster::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.92) 70%)}
 .poster .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
-.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;background:var(--green);color:var(--black);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;background:var(--green);color:var(--black)}
 .poster h3{font-size:clamp(18px,1.5vw,22px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
 .poster .who{margin-top:8px;font-size:14px;line-height:1.5;color:#D6D9DE}
 .more{display:inline-block;margin-top:36px;font-weight:700;text-decoration:none;padding:14px 28px;border:2px solid var(--black)}
@@ -136,7 +137,7 @@ button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .filters button{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--black);color:var(--white)}
 .count{font-size:15px;color:var(--mute);margin-bottom:18px}
-.years{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
 .years + .filters{margin-top:10px}
 .years button{font:inherit;font-size:17px;font-weight:800;padding:9px 20px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
 .years button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
@@ -301,14 +302,6 @@ footer nav a:hover{text-decoration:underline}
       <p class="sub">스튜디오IDT의 프로젝트를 만나보세요</p>
 
       <div class="years" role="group" aria-label="연도" id="years"></div>
-      <div class="filters" role="group" aria-label="프로젝트 종류">
-        <button type="button" data-f="all" aria-pressed="true">전체</button>
-        <button type="button" data-f="홍보영상" aria-pressed="false">홍보영상</button>
-        <button type="button" data-f="행사 스케치" aria-pressed="false">행사 스케치</button>
-        <button type="button" data-f="스팟·타이틀" aria-pressed="false">스팟·타이틀</button>
-        <button type="button" data-f="VJ·중계" aria-pressed="false">VJ·중계</button>
-        <button type="button" data-f="AI·애니메이션" aria-pressed="false">AI·애니메이션</button>
-      </div>
       <p class="count" id="count" aria-live="polite"></p>
       <div id="grid"></div>
 
@@ -423,7 +416,7 @@ footer nav a:hover{text-decoration:underline}
 const WORKS=[
  {t:"공주 백제문화제 ‘접경’ 스케치",c:"공주 백제문화제",w:"2026.10",i:"baekje",k:["행사 스케치"],v:[
   {n:"스케치 영상 (4K)",id:"1Ep_TO2xzf82oOWInEeDB9PZ_mbTNy7A_"}]},
- {t:"여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026 · 영상 4편",i:"yeohaeng",k:["홍보영상","행사 스케치"],v:[
+ {t:"여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026 · 영상 4편",i:"yeohaeng",k:["홍보영상","스케치 촬영","사진 촬영"],v:[
   {n:"홍보영상",id:"1B5FJKL4QJYpCByDq83HVIEkRaDOrcsXd"},
   {n:"공간 가이드",id:"1bapPK3QCBf6NsI4w9phWJFg3hIq2ZgpT"},
   {n:"하이라이트 1 · 시그니처 프로그램",id:"1E3xjLZt6MuIryLMgPQCADhTlOll1WfsQ"},
@@ -443,7 +436,7 @@ const WORKS=[
 const $=s=>document.querySelector(s);
 const poster=(w,eager)=>{const n=WORKS.indexOf(w),tag=w.v?`button type="button" data-play="${n}"`:'div';
   return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':''}
-  <div class="cap"><span class="chip">${w.k[0]}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></${w.v?'button':'div'}>`;};
+  <div class="cap"><span class="chips">${w.k.map(k=>`<span class="chip">${k}</span>`).join('')}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></${w.v?'button':'div'}>`;};
 $('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
 const YEARS=[...new Set(WORKS.map(w=>w.w.slice(0,4)))].sort().reverse();
 $('#grid').innerHTML=YEARS.map(y=>`<section class="yearsec" data-y="${y}"><h2>${y}<small></small></h2><ul class="grid">`+
@@ -462,11 +455,9 @@ function filter(f,y){
   });
   $('#earlier').hidden=!(curF==='all'&&(curY==='all'||curY==='old'));
   $('#count').textContent=curY==='old'?'':(curY==='all'?'':curY+'년 ')+(curF==='all'?'전체':curF)+' '+n+'편';
-  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===curF)));
   document.querySelectorAll('.years button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===curY)));
 }
 $('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(undefined,b.dataset.y);});
-$('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f);});
 filter('all');
 
 /* 영상 보기: 영상이 있는 프로젝트를 누르면 창이 열립니다 */
