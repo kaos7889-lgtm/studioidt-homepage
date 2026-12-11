@@ -91,7 +91,7 @@ button.poster:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .player-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px}
 .player-tabs button{background:none;border:1px solid #5A616B;color:var(--white);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
 .player-tabs button[aria-pressed="true"]{background:var(--white);border-color:var(--white);color:var(--black);font-weight:700}
-.poster::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.92) 70%)}
+.poster::after{content:"";position:absolute;inset:55% 0 0 0;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.92) 70%)}
 .poster .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;background:var(--white);color:var(--navy)}
@@ -221,7 +221,7 @@ button.poster:hover .play{transform:scale(1.12)}
     <a href="#home" aria-label="스튜디오IDT 홈"><img src="img/logo.png" alt="STUDIO IDT, Media Contents Making Company"></a>
     <nav aria-label="주 메뉴">
       <a href="#home" data-nav="home">홈</a>
-      <a href="#about" data-nav="about">소개</a>
+      <a href="#about" data-nav="about">ABOUT</a>
       <a href="#project" data-nav="project">프로젝트</a>
       <a href="#contact" data-nav="contact">문의</a>
     </nav>
@@ -262,7 +262,7 @@ button.poster:hover .play{transform:scale(1.12)}
   <!-- 소개 -->
   <div data-view="about" hidden>
     <section class="page wrap">
-      <h1>회사소개</h1>
+      <h1>ABOUT</h1>
       <p class="sub">콘텐츠부터 클라이언트, 제작사, 소비자까지 고려하는 종합 미디어 콘텐츠 제작 회사입니다</p>
 
       <ul class="idt">
@@ -287,14 +287,14 @@ button.poster:hover .play{transform:scale(1.12)}
       </div>
 
       <div class="block two">
-        <h2>함께한 곳</h2>
+        <h2>PARTNER</h2>
         <ul class="plain">
           <li>한국콘텐츠진흥원</li><li>광주관광공사</li><li>국립정신건강센터</li><li>5.18민주화운동기록관</li><li>나주시</li><li>광주 동구</li><li>엔젤투자협회</li><li>이노뎁(주)</li><li>이투데이</li><li>조선대학교</li><li>광주대학교</li><li>목포대학교</li>
         </ul>
       </div>
 
       <div class="block two">
-        <h2>찾아오시는 길</h2>
+        <h2>CONTACT</h2>
         <dl class="find">
           <div><dt>주소</dt><dd>광주광역시 동구 지산동 694</dd></div>
           <div><dt>전화번호</dt><dd><a href="tel:010-7226-5525">010-7226-5525</a></dd></div>
@@ -404,7 +404,7 @@ button.poster:hover .play{transform:scale(1.12)}
     <b>STUDIO IDT</b>
     <div>
       <nav aria-label="바닥 메뉴">
-        <a href="#about">회사소개</a>
+        <a href="#about">ABOUT</a>
         <a href="#project">프로젝트</a>
         <a href="#contact">프로젝트 문의</a>
       </nav>
@@ -422,13 +422,21 @@ button.poster:hover .play{transform:scale(1.12)}
 
 <script>
 const WORKS=[
- {t:"공주 백제문화제 ‘접경’ 스케치",c:"공주 백제문화제",w:"2026.10",i:"baekje",k:["행사 스케치"],v:[
+ {t:"아동학대 예방의 날 기념식",c:"",w:"2026.11",i:"child",k:["행사영상 제작","VJ"],v:[
+  {n:"주제영상",id:"1sQMCisIDf_gudxT2WRk4ELPOyF6cTOTX"},
+  {n:"세레머니 영상",id:"1T7s80iEhgV4WyJc1ohbHsDoPUeEIE_9H"},
+  {n:"오프닝 공연 1 · 매일매일 웃는 세상",id:"1Ml0X7XIzni7X-SlLZfr1lNogK4Z2W3IK"},
+  {n:"오프닝 공연 2 · 넌 할 수 있어 라고 말해 주세요",id:"1YdT9wB435Hgq0VSXg367cU8stwX4ygYv"}]},
+ {t:"제72회 공주 백제문화제 ‘접경’ 스케치",c:"공주 백제문화제",w:"2026.10",i:"baekje",k:["행사 스케치"],v:[
   {n:"스케치 영상 (4K)",id:"1Ep_TO2xzf82oOWInEeDB9PZ_mbTNy7A_"}]},
- {t:"여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026",i:"yeohaeng",k:["홍보영상","스케치 촬영","사진 촬영"],v:[
+ {t:"동명동 여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026",i:"yeohaeng",k:["홍보영상","스케치 촬영","사진 촬영"],v:[
   {n:"홍보영상",id:"1B5FJKL4QJYpCByDq83HVIEkRaDOrcsXd"},
   {n:"공간 가이드",id:"1bapPK3QCBf6NsI4w9phWJFg3hIq2ZgpT"},
   {n:"하이라이트 1 · 시그니처 프로그램",id:"1E3xjLZt6MuIryLMgPQCADhTlOll1WfsQ"},
   {n:"하이라이트 2 · 브런치 애프터워크 클래스",id:"1B5wEpLf7ShTl-jXVmZIEROC0-dpXvTL2"}]},
+ {t:"종근당 케펨 프로모션",c:"종근당",w:"2026.06",i:"kfem",k:["행사영상 제작","VJ","스케치 영상","사진"],v:[
+  {n:"하이라이트 영상",id:"1DC5ioNtzS3MHAMWdaeWILspOjG0TubWO"},
+  {n:"오프닝 영상",id:"1P5E4xt0TuEaold1SVHbHbkGmWsrAIgK3"}]},
  {t:"2025 K콘텐츠 엑스포 사우디아라비아 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.07.22 ~ 2025.07.24",i:"p14_2",k:["VJ·중계"]},
  {t:"2025 K콘텐츠 엑스포 튀르키예 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.08.03 ~ 2025.08.05",i:"p15_2",k:["VJ·중계"]},
  {t:"김대중컨벤션센터 20주년 기념식",c:"광주관광공사",w:"2025.10",i:"p19_1",k:["스팟·타이틀","AI·애니메이션","VJ·중계"]},
@@ -444,7 +452,7 @@ const WORKS=[
 const $=s=>document.querySelector(s);
 const poster=(w,eager)=>{const n=WORKS.indexOf(w),tag=w.v?`button type="button" data-play="${n}"`:'div';
   return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':''}
-  <div class="cap"><span class="chips">${w.k.map(k=>`<span class="chip">${k}</span>`).join('')}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></${w.v?'button':'div'}>`;};
+  <div class="cap"><span class="chips">${w.k.map(k=>`<span class="chip">${k}</span>`).join('')}</span><h3>${w.t}</h3></div></${w.v?'button':'div'}>`;};
 $('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
 const YEARS=[...new Set(WORKS.map(w=>w.w.slice(0,4)))].sort().reverse();
 $('#grid').innerHTML=YEARS.map(y=>`<section class="yearsec" data-y="${y}"><h2>${y}</h2><ul class="grid">`+
@@ -503,7 +511,7 @@ $('#next').addEventListener('click',()=>step(1));
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 
 /* 화면 바꾸기: #home, #about, #project, #contact */
-const TITLES={home:'스튜디오IDT | 영상 제작',about:'회사소개 | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
+const TITLES={home:'스튜디오IDT | 영상 제작',about:'ABOUT | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
 function route(){
   const v=TITLES[location.hash.slice(1)]?location.hash.slice(1):'home';
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
