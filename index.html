@@ -74,8 +74,8 @@ h1,h2,h3,p{margin:0}
 .arrows button{width:48px;height:48px;border:2px solid var(--black);background:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer;color:var(--black)}
 .arrows button:hover{background:var(--black);color:var(--white)}
 .track{display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 var(--pad) 12px;scroll-padding-left:var(--pad);scrollbar-width:thin}
-.track li{flex:0 0 clamp(250px,27vw,400px);scroll-snap-align:start;min-width:0;list-style:none}
-.poster{position:relative;display:block;aspect-ratio:3/4;background:var(--black);overflow:hidden;color:var(--white);text-decoration:none}
+.track li{flex:0 0 clamp(290px,40vw,620px);scroll-snap-align:start;min-width:0;list-style:none}
+.poster{position:relative;display:block;aspect-ratio:16/9;background:var(--black);overflow:hidden;color:var(--white);text-decoration:none}
 .poster img{width:100%;height:100%;object-fit:cover}
 button.poster{width:100%;border:0;padding:0;font:inherit;text-align:left;cursor:pointer}
 button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
@@ -88,6 +88,7 @@ button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .player-head button{background:none;border:1px solid #5A616B;color:var(--white);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
 .player-screen{aspect-ratio:16/9;background:#000}
 .player-screen iframe{width:100%;height:100%;border:0;display:block}
+.player-tabs[hidden]{display:none}
 .player-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px}
 .player-tabs button{background:none;border:1px solid #5A616B;color:var(--white);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
 .player-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--black);font-weight:700}
@@ -135,7 +136,14 @@ button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .filters button{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--black);color:var(--white)}
 .count{font-size:15px;color:var(--mute);margin-bottom:18px}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,16px)}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.years + .filters{margin-top:10px}
+.years button{font:inherit;font-size:17px;font-weight:800;padding:9px 20px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
+.years button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.yearsec[hidden]{display:none}
+.yearsec h2{font-family:Archivo,Pretendard,sans-serif;font-style:italic;font-weight:800;font-size:clamp(34px,4.4vw,60px);color:var(--navy);line-height:1;margin:44px 0 18px;padding-top:18px;border-top:2px solid var(--black)}
+.yearsec h2 small{font-family:Pretendard,sans-serif;font-style:normal;font-size:15px;font-weight:600;color:var(--mute);margin-left:12px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1vw,16px)}
 .grid li[hidden]{display:none}
 .earlier ul{list-style:none;margin:20px 0 0;padding:0;columns:3 260px;column-gap:40px;font-size:15px}
 .earlier li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
@@ -185,7 +193,6 @@ footer nav a:hover{text-decoration:underline}
   .state .mid{grid-template-columns:1fr}
   .idt,.two,.ask,footer .wrap{grid-template-columns:1fr}
   .idt li{min-height:0;gap:20px}
-  .grid{grid-template-columns:repeat(2,1fr)}
   .row{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:520px){
@@ -293,6 +300,7 @@ footer nav a:hover{text-decoration:underline}
       <h1>프로젝트</h1>
       <p class="sub">스튜디오IDT의 프로젝트를 만나보세요</p>
 
+      <div class="years" role="group" aria-label="연도" id="years"></div>
       <div class="filters" role="group" aria-label="프로젝트 종류">
         <button type="button" data-f="all" aria-pressed="true">전체</button>
         <button type="button" data-f="홍보영상" aria-pressed="false">홍보영상</button>
@@ -302,9 +310,9 @@ footer nav a:hover{text-decoration:underline}
         <button type="button" data-f="AI·애니메이션" aria-pressed="false">AI·애니메이션</button>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
-      <ul class="grid" id="grid"></ul>
+      <div id="grid"></div>
 
-      <div class="block earlier">
+      <div class="block earlier" id="earlier">
         <h2>2021–2024년 프로젝트</h2>
         <ul>
           <li>제20회 광주 추억의 충장축제 결과 영상 <span>충장축제</span></li>
@@ -413,6 +421,8 @@ footer nav a:hover{text-decoration:underline}
 
 <script>
 const WORKS=[
+ {t:"공주 백제문화제 ‘접경’ 스케치",c:"공주 백제문화제",w:"2026.10",i:"baekje",k:["행사 스케치"],v:[
+  {n:"스케치 영상 (4K)",id:"1Ep_TO2xzf82oOWInEeDB9PZ_mbTNy7A_"}]},
  {t:"여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026 · 영상 4편",i:"yeohaeng",k:["홍보영상","행사 스케치"],v:[
   {n:"홍보영상",id:"1B5FJKL4QJYpCByDq83HVIEkRaDOrcsXd"},
   {n:"공간 가이드",id:"1bapPK3QCBf6NsI4w9phWJFg3hIq2ZgpT"},
@@ -435,15 +445,27 @@ const poster=(w,eager)=>{const n=WORKS.indexOf(w),tag=w.v?`button type="button" 
   return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':''}
   <div class="cap"><span class="chip">${w.k[0]}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></${w.v?'button':'div'}>`;};
 $('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
-$('#grid').innerHTML=WORKS.map(w=>`<li data-k="${w.k.join('|')}">${poster(w,false)}</li>`).join('');
+const YEARS=[...new Set(WORKS.map(w=>w.w.slice(0,4)))].sort().reverse();
+$('#grid').innerHTML=YEARS.map(y=>`<section class="yearsec" data-y="${y}"><h2>${y}<small></small></h2><ul class="grid">`+
+  WORKS.filter(w=>w.w.slice(0,4)===y).map(w=>`<li data-k="${w.k.join('|')}">${poster(w,false)}</li>`).join('')+'</ul></section>').join('');
+$('#years').innerHTML=[['all','전체'],...YEARS.map(y=>[y,y]),['old','2021–2024']].map(([v,l])=>`<button type="button" data-y="${v}" aria-pressed="${v==='all'}">${l}</button>`).join('');
 
 /* 프로젝트 종류 고르기 */
-function filter(f){
+let curF='all',curY='all';
+function filter(f,y){
+  if(f!==undefined)curF=f;if(y!==undefined)curY=y;
   let n=0;
-  document.querySelectorAll('#grid li').forEach(c=>{const on=f==='all'||c.dataset.k.split('|').includes(f);c.hidden=!on;if(on)n++;});
-  $('#count').textContent=(f==='all'?'전체':f)+' '+n+'편';
-  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  document.querySelectorAll('.yearsec').forEach(sec=>{
+    let m=0;const yOn=curY==='all'||curY===sec.dataset.y;
+    sec.querySelectorAll('li').forEach(c=>{const on=yOn&&(curF==='all'||c.dataset.k.split('|').includes(curF));c.hidden=!on;if(on)m++;});
+    sec.hidden=!m;sec.querySelector('small').textContent=m+'편';n+=m;
+  });
+  $('#earlier').hidden=!(curF==='all'&&(curY==='all'||curY==='old'));
+  $('#count').textContent=curY==='old'?'':(curY==='all'?'':curY+'년 ')+(curF==='all'?'전체':curF)+' '+n+'편';
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===curF)));
+  document.querySelectorAll('.years button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===curY)));
 }
+$('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(undefined,b.dataset.y);});
 $('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f);});
 filter('all');
 
@@ -459,6 +481,7 @@ document.addEventListener('click',e=>{
   $('#player-title').textContent=w.t;
   tabs.innerHTML=w.v.map((v,i)=>`<button type="button" data-n="${i}">${v.n}</button>`).join('');
   tabs.onclick=ev=>{const t=ev.target.closest('button');if(t)play(w,+t.dataset.n);};
+  tabs.hidden=w.v.length<2;
   play(w,0);player.showModal();
 });
 $('#player-close').addEventListener('click',()=>player.close());
