@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스튜디오IDT | 광주 영상 제작</title>
-<meta name="description" content="스튜디오IDT는 광주에서 홍보영상, 행사 스케치, 스팟영상, VJ 오퍼레이팅과 현장 중계를 맡는 미디어 콘텐츠 제작사입니다.">
+<title>스튜디오IDT | 영상 제작</title>
+<meta name="description" content="스튜디오IDT는 홍보영상, 행사 스케치, 스팟영상, VJ 오퍼레이팅과 현장 중계를 맡는 미디어 콘텐츠 제작사입니다.">
 <link rel="canonical" href="https://www.studioidt.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="스튜디오IDT">
-<meta property="og:title" content="스튜디오IDT | 광주 영상 제작">
+<meta property="og:title" content="스튜디오IDT | 영상 제작">
 <meta property="og:description" content="홍보영상, 행사 영상, 현장 VJ와 중계까지. 기획부터 촬영, 편집, 행사 당일 운영까지 한 팀이 합니다.">
 <meta property="og:url" content="https://www.studioidt.io/">
 <meta property="og:image" content="https://www.studioidt.io/og.png">
@@ -202,7 +202,7 @@ footer nav a:hover{text-decoration:underline}
   <div data-view="home">
     <section class="hero wrap">
       <h1>STUDIO IDT</h1>
-      <p>아이디어를 영상으로 만드는<br>광주의 미디어 콘텐츠 제작사, 스튜디오IDT입니다</p>
+      <p>아이디어를 영상으로 만드는<br>미디어 콘텐츠 제작사, 스튜디오IDT입니다</p>
       <a class="down" href="#home" id="down">아래로 내려 보기</a>
     </section>
 
@@ -429,7 +429,7 @@ $('#next').addEventListener('click',()=>step(1));
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 
 /* 화면 바꾸기: #home, #about, #project, #contact */
-const TITLES={home:'스튜디오IDT | 광주 영상 제작',about:'회사소개 | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
+const TITLES={home:'스튜디오IDT | 영상 제작',about:'회사소개 | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
 function route(){
   const v=TITLES[location.hash.slice(1)]?location.hash.slice(1):'home';
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
