@@ -77,6 +77,20 @@ h1,h2,h3,p{margin:0}
 .track li{flex:0 0 clamp(250px,27vw,400px);scroll-snap-align:start;min-width:0;list-style:none}
 .poster{position:relative;display:block;aspect-ratio:3/4;background:var(--black);overflow:hidden;color:var(--white);text-decoration:none}
 .poster img{width:100%;height:100%;object-fit:cover}
+button.poster{width:100%;border:0;padding:0;font:inherit;text-align:left;cursor:pointer}
+button.poster:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.poster .play{position:absolute;top:18px;right:18px;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--green)}
+.poster .play::before{content:"";position:absolute;left:19px;top:15px;border-left:15px solid var(--black);border-top:9px solid transparent;border-bottom:9px solid transparent}
+#player{width:min(1100px,94vw);max-height:94vh;padding:0;border:0;background:var(--black);color:var(--white)}
+#player::backdrop{background:rgba(10,10,10,.82)}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px}
+.player-head h2{font-size:18px;font-weight:700}
+.player-head button{background:none;border:1px solid #5A616B;color:var(--white);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
+.player-screen{aspect-ratio:16/9;background:#000}
+.player-screen iframe{width:100%;height:100%;border:0;display:block}
+.player-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px}
+.player-tabs button{background:none;border:1px solid #5A616B;color:var(--white);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
+.player-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--black);font-weight:700}
 .poster::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.92) 70%)}
 .poster .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;background:var(--green);color:var(--black);margin-bottom:10px}
@@ -391,8 +405,19 @@ footer nav a:hover{text-decoration:underline}
   </div>
 </footer>
 
+<dialog id="player" aria-labelledby="player-title">
+  <div class="player-head"><h2 id="player-title"></h2><button type="button" id="player-close" aria-label="영상 창 닫기">닫기</button></div>
+  <div class="player-screen"><iframe id="player-frame" title="영상 재생" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="player-tabs" id="player-tabs"></div>
+</dialog>
+
 <script>
 const WORKS=[
+ {t:"여행자의 집",c:"홍보영상 · 공간 가이드 · 하이라이트",w:"2026 · 영상 4편",i:"yeohaeng",k:["홍보영상","행사 스케치"],v:[
+  {n:"홍보영상",id:"1B5FJKL4QJYpCByDq83HVIEkRaDOrcsXd"},
+  {n:"공간 가이드",id:"1bapPK3QCBf6NsI4w9phWJFg3hIq2ZgpT"},
+  {n:"하이라이트 1 · 시그니처 프로그램",id:"1E3xjLZt6MuIryLMgPQCADhTlOll1WfsQ"},
+  {n:"하이라이트 2 · 브런치 애프터워크 클래스",id:"1B5wEpLf7ShTl-jXVmZIEROC0-dpXvTL2"}]},
  {t:"2025 K콘텐츠 엑스포 사우디아라비아 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.07.22 ~ 2025.07.24",i:"p14_2",k:["VJ·중계"]},
  {t:"2025 K콘텐츠 엑스포 튀르키예 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.08.03 ~ 2025.08.05",i:"p15_2",k:["VJ·중계"]},
  {t:"김대중컨벤션센터 20주년 기념식",c:"광주관광공사",w:"2025.10",i:"p19_1",k:["스팟·타이틀","AI·애니메이션","VJ·중계"]},
@@ -406,8 +431,9 @@ const WORKS=[
  {t:"2025 반얀트리 호텔 풀파티",c:"유피라운지",w:"2025.05",i:"p12_2",k:["홍보영상","행사 스케치"]}
 ];
 const $=s=>document.querySelector(s);
-const poster=(w,eager)=>`<div class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">
-  <div class="cap"><span class="chip">${w.k[0]}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></div>`;
+const poster=(w,eager)=>{const n=WORKS.indexOf(w),tag=w.v?`button type="button" data-play="${n}"`:'div';
+  return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':''}
+  <div class="cap"><span class="chip">${w.k[0]}</span><h3>${w.t}</h3><p class="who">${w.c}<br>${w.w}</p></div></${w.v?'button':'div'}>`;};
 $('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
 $('#grid').innerHTML=WORKS.map(w=>`<li data-k="${w.k.join('|')}">${poster(w,false)}</li>`).join('');
 
@@ -420,6 +446,24 @@ function filter(f){
 }
 $('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f);});
 filter('all');
+
+/* 영상 보기: 영상이 있는 프로젝트를 누르면 창이 열립니다 */
+const player=$('#player'),frame=$('#player-frame'),tabs=$('#player-tabs');
+function play(w,n){
+  frame.src='https://drive.google.com/file/d/'+w.v[n].id+'/preview';
+  tabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-play]');if(!b)return;
+  const w=WORKS[+b.dataset.play];
+  $('#player-title').textContent=w.t;
+  tabs.innerHTML=w.v.map((v,i)=>`<button type="button" data-n="${i}">${v.n}</button>`).join('');
+  tabs.onclick=ev=>{const t=ev.target.closest('button');if(t)play(w,+t.dataset.n);};
+  play(w,0);player.showModal();
+});
+$('#player-close').addEventListener('click',()=>player.close());
+player.addEventListener('click',e=>{if(e.target===player)player.close();});
+player.addEventListener('close',()=>{frame.src='about:blank';});
 
 /* 홈의 프로젝트 넘기기 */
 const track=$('#track');
