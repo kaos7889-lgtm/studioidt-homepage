@@ -135,12 +135,17 @@ button.poster:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
 .filters button{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--black);color:var(--white)}
-.partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;padding:1px}
-.partners li{background:var(--white);outline:1px solid var(--line);height:104px;display:flex;align-items:center;justify-content:center;padding:18px 20px;text-align:center}
-.partners img{max-width:100%;max-height:46px;width:auto;height:auto;object-fit:contain}
-.partners span{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
-@media (max-width:900px){.partners{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.partners{grid-template-columns:repeat(2,1fr)}.partners li{height:84px;padding:12px}}
+.partner h2{margin-bottom:28px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.marquee + .marquee{margin-top:8px}
+.marquee ul{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:flow 90s linear infinite}
+.marquee.m2 ul{animation-duration:110s}
+.marquee:hover ul{animation-play-state:paused}
+.marquee li{flex:none;height:96px;padding:0 clamp(26px,3.4vw,52px);display:flex;align-items:center;justify-content:center}
+.marquee img{height:44px;width:auto;max-width:230px;object-fit:contain}
+.marquee span{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:560px){.marquee li{height:72px;padding:0 20px}.marquee img{height:32px;max-width:170px}.marquee span{font-size:16px}}
 .count{font-size:15px;color:var(--mute);margin-bottom:18px}
 .years{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
 .years + .filters{margin-top:10px}
@@ -213,6 +218,7 @@ button.poster:hover .play{transform:scale(1.12)}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto}.marquee ul{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .poster img,.poster .play{transition:none}
   .poster:hover img,button.poster:hover .play{transform:none}
@@ -286,15 +292,16 @@ button.poster:hover .play{transform:scale(1.12)}
       </div>
 
       <div class="block two">
-        <h2>하는 일</h2>
+        <h2>WORK</h2>
         <ul class="plain">
           <li>홍보영상</li><li>행사 스케치·결과 영상</li><li>스팟영상·타이틀 루핑</li><li>VJ 오퍼레이팅·현장 중계</li><li>애니메이션·모션그래픽</li><li>AI 영상 콘텐츠</li><li>사진 촬영</li>
         </ul>
       </div>
 
-      <div class="block two">
+      <div class="block partner">
         <h2>PARTNER</h2>
-        <ul class="partners"><li><img src="img/logo/kocca.png" alt="한국콘텐츠진흥원" loading="lazy"></li><li><img src="img/logo/gjto.png" alt="광주관광공사" loading="lazy"></li><li><img src="img/logo/donggu.png" alt="광주 동구" loading="lazy"></li><li><img src="img/logo/chosun.png" alt="조선대학교" loading="lazy"></li><li><img src="img/logo/mokpo.png" alt="국립목포대학교" loading="lazy"></li><li><img src="img/logo/etoday.png" alt="이투데이" loading="lazy"></li><li><span>국립정신건강센터</span></li><li><span>5.18민주화운동기록관</span></li><li><span>종근당</span></li><li><span>나주시</span></li><li><span>엔젤투자협회</span></li><li><span>이노뎁(주)</span></li><li><span>광주대학교</span></li><li><span>안양대학교</span></li><li><span>광주동구문화관광재단</span></li><li><span>광주문화재단</span></li><li><span>광주 서구</span></li><li><span>광주청소년삶디자인센터</span></li><li><span>한국농어촌공사</span></li><li><span>무안군</span></li><li><span>여수시</span></li><li><span>목포시</span></li><li><span>유피라운지</span></li></ul>
+        <div class="marquee m1"><ul><li><img src="img/logo/kocca.png" alt="한국콘텐츠진흥원" loading="lazy"></li><li><img src="img/logo/gjto.png" alt="광주관광공사" loading="lazy"></li><li><img src="img/logo/ncmh.png" alt="국립정신건강센터" loading="lazy"></li><li><img src="img/logo/a518.png" alt="5.18민주화운동기록관" loading="lazy"></li><li><img src="img/logo/ckd.png" alt="종근당" loading="lazy"></li><li><img src="img/logo/donggu.png" alt="광주 동구" loading="lazy"></li><li><span>나주시</span></li><li><img src="img/logo/innodep.png" alt="이노뎁(주)" loading="lazy"></li><li><img src="img/logo/etoday.png" alt="이투데이" loading="lazy"></li><li><img src="img/logo/chosun.png" alt="조선대학교" loading="lazy"></li><li><span>엔젤투자협회</span></li><li><img src="img/logo/ekr.png" alt="한국농어촌공사" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/kocca.png" alt="" data-n="한국콘텐츠진흥원" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/gjto.png" alt="" data-n="광주관광공사" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/ncmh.png" alt="" data-n="국립정신건강센터" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/a518.png" alt="" data-n="5.18민주화운동기록관" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/ckd.png" alt="" data-n="종근당" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/donggu.png" alt="" data-n="광주 동구" loading="lazy"></li><li aria-hidden="true"><span>나주시</span></li><li aria-hidden="true"><img src="img/logo/innodep.png" alt="" data-n="이노뎁(주)" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/etoday.png" alt="" data-n="이투데이" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/chosun.png" alt="" data-n="조선대학교" loading="lazy"></li><li aria-hidden="true"><span>엔젤투자협회</span></li><li aria-hidden="true"><img src="img/logo/ekr.png" alt="" data-n="한국농어촌공사" loading="lazy"></li></ul></div>
+        <div class="marquee m2"><ul><li><img src="img/logo/gju.png" alt="광주대학교" loading="lazy"></li><li><img src="img/logo/mokpo.png" alt="국립목포대학교" loading="lazy"></li><li><img src="img/logo/anyang.png" alt="안양대학교" loading="lazy"></li><li><img src="img/logo/gjcf.png" alt="광주문화재단" loading="lazy"></li><li><span>광주동구문화관광재단</span></li><li><img src="img/logo/seogu.png" alt="광주 서구" loading="lazy"></li><li><img src="img/logo/samdi.png" alt="광주청소년삶디자인센터" loading="lazy"></li><li><img src="img/logo/muan.png" alt="무안군" loading="lazy"></li><li><img src="img/logo/yeosu.png" alt="여수시" loading="lazy"></li><li><img src="img/logo/mokpocity.png" alt="목포시" loading="lazy"></li><li><span>유피라운지</span></li><li aria-hidden="true"><img src="img/logo/gju.png" alt="" data-n="광주대학교" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/mokpo.png" alt="" data-n="국립목포대학교" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/anyang.png" alt="" data-n="안양대학교" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/gjcf.png" alt="" data-n="광주문화재단" loading="lazy"></li><li aria-hidden="true"><span>광주동구문화관광재단</span></li><li aria-hidden="true"><img src="img/logo/seogu.png" alt="" data-n="광주 서구" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/samdi.png" alt="" data-n="광주청소년삶디자인센터" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/muan.png" alt="" data-n="무안군" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/yeosu.png" alt="" data-n="여수시" loading="lazy"></li><li aria-hidden="true"><img src="img/logo/mokpocity.png" alt="" data-n="목포시" loading="lazy"></li><li aria-hidden="true"><span>유피라운지</span></li></ul></div>
       </div>
 
       <div class="block two">
