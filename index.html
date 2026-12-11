@@ -135,6 +135,12 @@ button.poster:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
 .filters button{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid var(--black);background:var(--white);color:var(--black);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.partners li{background:var(--white);height:104px;display:flex;align-items:center;justify-content:center;padding:18px 20px;text-align:center}
+.partners img{max-width:100%;max-height:46px;width:auto;height:auto;object-fit:contain}
+.partners span{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+@media (max-width:900px){.partners{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.partners{grid-template-columns:repeat(2,1fr)}.partners li{height:84px;padding:12px}}
 .count{font-size:15px;color:var(--mute);margin-bottom:18px}
 .years{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 14px}
 .years + .filters{margin-top:10px}
@@ -288,9 +294,7 @@ button.poster:hover .play{transform:scale(1.12)}
 
       <div class="block two">
         <h2>PARTNER</h2>
-        <ul class="plain">
-          <li>한국콘텐츠진흥원</li><li>광주관광공사</li><li>국립정신건강센터</li><li>5.18민주화운동기록관</li><li>나주시</li><li>광주 동구</li><li>엔젤투자협회</li><li>이노뎁(주)</li><li>이투데이</li><li>조선대학교</li><li>광주대학교</li><li>목포대학교</li>
-        </ul>
+        <ul class="partners"><li><img src="img/logo/kocca.png" alt="한국콘텐츠진흥원" loading="lazy"></li><li><img src="img/logo/gjto.png" alt="광주관광공사" loading="lazy"></li><li><img src="img/logo/donggu.png" alt="광주 동구" loading="lazy"></li><li><img src="img/logo/chosun.png" alt="조선대학교" loading="lazy"></li><li><img src="img/logo/mokpo.png" alt="국립목포대학교" loading="lazy"></li><li><img src="img/logo/etoday.png" alt="이투데이" loading="lazy"></li><li><span>국립정신건강센터</span></li><li><span>5.18민주화운동기록관</span></li><li><span>종근당</span></li><li><span>나주시</span></li><li><span>엔젤투자협회</span></li><li><span>이노뎁(주)</span></li><li><span>광주대학교</span></li><li><span>안양대학교</span></li><li><span>광주동구문화관광재단</span></li><li><span>광주문화재단</span></li><li><span>광주 서구</span></li><li><span>광주청소년삶디자인센터</span></li><li><span>한국농어촌공사</span></li><li><span>무안군</span></li><li><span>여수시</span></li><li><span>목포시</span></li><li><span>유피라운지</span></li></ul>
       </div>
 
       <div class="block two">
