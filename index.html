@@ -50,8 +50,27 @@ h1,h2,h3,p{margin:0}
 .top nav a:hover,.top nav a[aria-current="page"]{border-color:var(--black)}
 
 /* 홈: 첫 화면 */
-.hero{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:40px;padding-bottom:96px}
-.hero h1{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(50px,14.5vw,236px);line-height:.9;letter-spacing:-.045em;color:var(--navy);margin-left:-.04em;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:var(--black);color:var(--white)}
+.hero-in{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:40px;padding-bottom:96px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:slide 30s linear infinite}
+.hero-bg i:nth-child(2){animation-delay:6s}.hero-bg i:nth-child(3){animation-delay:12s}.hero-bg i:nth-child(4){animation-delay:18s}.hero-bg i:nth-child(5){animation-delay:24s}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,16,28,.88) 0%,rgba(27,53,88,.62) 55%,rgba(10,10,10,.45) 100%)}
+@keyframes slide{0%{opacity:0;transform:scale(1.1)}4%{opacity:1}20%{opacity:1}25%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.hero .down{color:var(--white)}.hero .down::before{background:var(--white)}
+.hero :focus-visible{outline-color:var(--white)}
+.home-more{padding-bottom:clamp(64px,8vw,120px)}
+.home-more .block:first-child{margin-top:0}
+.play.pic::before{content:"";position:absolute;left:14px;top:23px;width:20px;height:2px;border:0;background:var(--black);box-shadow:none}
+.play.pic::after{content:"";position:absolute;left:23px;top:14px;width:2px;height:20px;background:var(--black)}
+.player-screen img{width:100%;height:100%;object-fit:contain;display:block}
+.player-screen [hidden]{display:none}
+.player-photos[hidden]{display:none}
+.player-photos{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 18px;scrollbar-width:thin}
+.player-photos button{flex:none;width:112px;aspect-ratio:3/2;padding:0;border:2px solid transparent;background:#000;cursor:pointer;opacity:.6}
+.player-photos button[aria-pressed="true"],.player-photos button:hover{opacity:1;border-color:var(--white)}
+.player-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(50px,14.5vw,236px);line-height:.9;letter-spacing:-.045em;color:var(--white);margin-left:-.04em;white-space:nowrap}
 .hero p{margin-top:clamp(18px,2.4vw,36px);font-size:clamp(18px,1.7vw,24px);font-weight:700;line-height:1.5}
 .down{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;text-decoration:none}
 .down::before{content:"";width:4px;height:28px;background:var(--navy)}
@@ -215,7 +234,18 @@ footer nav a:hover{text-decoration:underline}
   .idt li{min-height:0;gap:20px}
   .row{grid-template-columns:1fr;gap:6px}
 }
+@media (min-width:1280px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1800px){.wrap{max-width:1680px}}
 @media (max-width:520px){
+  :root{--head:60px}
+  .top img{height:30px}
+  .top nav{gap:14px}
+  .top nav a{font-size:13px;letter-spacing:-.01em}
+  .track li{flex-basis:84vw}
+  .poster .cap{padding:16px}
+  .poster .play{top:12px;right:12px;transform:scale(.82);transform-origin:top right}
+  .player-head{padding:10px 14px}.player-tabs{padding:10px 14px 14px}.player-photos{padding:10px 14px 14px}.player-photos button{width:84px}
+  #player{width:100vw;max-width:100vw}
   .grid{grid-template-columns:1fr}
   .reel-head .arrows{display:none}
 }
@@ -228,6 +258,7 @@ button.poster:hover .play{transform:scale(1.12)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .marquee{overflow-x:auto}.marquee ul{animation:none}
+  .hero-bg i{animation:none}.hero-bg i:first-child{opacity:1}
   .js .rv{opacity:1;transform:none;transition:none}
   .poster img,.poster .play{transition:none}
   .poster:hover img,button.poster:hover .play{transform:none}
@@ -252,10 +283,13 @@ button.poster:hover .play{transform:scale(1.12)}
 <main>
   <!-- 홈 -->
   <div data-view="home">
-    <section class="hero wrap">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"><i style="background-image:url(img/hero/1.jpg)"></i><i style="background-image:url(img/hero/2.jpg)"></i><i style="background-image:url(img/hero/3.jpg)"></i><i style="background-image:url(img/hero/4.jpg)"></i><i style="background-image:url(img/hero/5.jpg)"></i></div>
+      <div class="wrap hero-in">
       <h1>STUDIO IDT</h1>
       <p>아이디어를 영상으로 만드는<br>미디어 콘텐츠 제작사, 스튜디오IDT입니다</p>
       <a class="down" href="#home" id="down">아래로 내려 보기</a>
+      </div>
     </section>
 
     <section class="state" id="state">
@@ -278,6 +312,7 @@ button.poster:hover .play{transform:scale(1.12)}
       <ul class="track" id="track" tabindex="0" aria-label="최근 프로젝트 목록, 좌우 화살표 키로 넘길 수 있습니다"></ul>
       <div class="wrap"><a class="more" href="#project">프로젝트 더 보기</a></div>
     </section>
+    <section class="wrap home-more" id="home-more"></section>
   </div>
 
   <!-- 소개 -->
@@ -434,22 +469,24 @@ button.poster:hover .play{transform:scale(1.12)}
 
 <dialog id="player" aria-labelledby="player-title">
   <div class="player-head"><h2 id="player-title"></h2><button type="button" id="player-close" aria-label="영상 창 닫기">닫기</button></div>
-  <div class="player-screen"><iframe id="player-frame" title="영상 재생" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="player-screen"><iframe id="player-frame" title="영상 재생" allow="autoplay; fullscreen" allowfullscreen></iframe><img id="player-img" alt="" hidden></div>
+  <div class="player-photos" id="player-photos" hidden></div>
   <div class="player-tabs" id="player-tabs"></div>
 </dialog>
 
 <script>
 const WORKS=[
- {t:"아동학대 예방의 날 기념식",c:"",w:"2026.11",i:"child",k:["행사영상 제작","VJ","스케치 영상"],v:[
+ {t:"아동학대 예방의 날 기념식",c:"",w:"2026.11",i:"child",k:["행사영상 제작","VJ","스케치 영상"],p:6,ph:"child",v:[
   {n:"주제영상",id:"1sQMCisIDf_gudxT2WRk4ELPOyF6cTOTX"},
   {n:"세레머니 영상",id:"1T7s80iEhgV4WyJc1ohbHsDoPUeEIE_9H"},
   {n:"오프닝 공연 1 · 매일매일 웃는 세상",id:"1Ml0X7XIzni7X-SlLZfr1lNogK4Z2W3IK"},
   {n:"오프닝 공연 2 · 넌 할 수 있어 라고 말해 주세요",id:"1YdT9wB435Hgq0VSXg367cU8stwX4ygYv"}]},
+ {t:"Rich Sister Queen Awards 2026",c:"",w:"2026.11",i:"rsqa",k:["행사영상 제작","VJ"],p:7,ph:"rsqa"},
  {t:"2026 전남과학대학교 지산학 EXPO 스케치",c:"",w:"2026.11",i:"expo",k:["스케치 영상"],v:[
   {n:"스케치 영상 (4K)",id:"1liPx7JGj5ucCPtxEezknp1_3e1pqTmHY"}]},
  {t:"제72회 공주 백제문화제 ‘접경’ 스케치",c:"공주 백제문화제",w:"2026.10",i:"baekje",k:["행사 스케치"],v:[
   {n:"스케치 영상 (4K)",id:"1Ep_TO2xzf82oOWInEeDB9PZ_mbTNy7A_"}]},
- {t:"서울라이트 한강빛섬축제 오프닝 영상",c:"",w:"2026.10",i:"seoullight",k:["VJ","세레머니","스케치 영상","사진"],v:[
+ {t:"서울라이트 한강빛섬축제 오프닝 영상",c:"",w:"2026.10",i:"seoullight",k:["VJ","세레머니","스케치 영상","사진"],p:5,ph:"seoul",v:[
   {n:"오프닝 LED 영상",id:"1jmzwaQWqjnZQxB87C2BC8uWmm9KCKard"},
   {n:"무빙 포스터",id:"1bQs_al6sepqjR2kXQXfLKBcnUIqNCw1K"}]},
  {t:"무등산 남부권 관광 홍보영상",c:"",w:"2026.07",i:"mudeung",k:["홍보영상"],v:[
@@ -485,9 +522,11 @@ const WORKS=[
  {t:"2025 반얀트리 호텔 풀파티",c:"유피라운지",w:"2025.05",i:"p12_2",k:["홍보영상","행사 스케치"]}
 ];
 const $=s=>document.querySelector(s);
-const poster=(w,eager)=>{const n=WORKS.indexOf(w),tag=w.v?`button type="button" data-play="${n}"`:'div';
-  return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':''}
-  <div class="cap"><span class="chips">${w.k.map(k=>`<span class="chip">${k}</span>`).join('')}</span><h3>${w.t}</h3></div></${w.v?'button':'div'}>`;};
+/* 홈에도 WORK와 PARTNER를 보여 줍니다 (ABOUT의 것을 그대로 복사) */
+['.works','.marquee'].forEach(q=>{const b=document.querySelector('[data-view="about"] '+q).closest('.block').cloneNode(true);$('#home-more').append(b);});
+const poster=(w,eager)=>{const n=WORKS.indexOf(w),on=w.v||w.p,tag=on?`button type="button" data-play="${n}"`:'div';
+  return `<${tag} class="poster"><img src="img/${w.i}.jpg" alt="${w.t} 영상의 한 장면" loading="${eager?'eager':'lazy'}">${w.v?'<span class="play" aria-hidden="true"></span>':w.p?'<span class="play pic" aria-hidden="true"></span>':''}
+  <div class="cap"><span class="chips">${w.k.map(k=>`<span class="chip">${k}</span>`).join('')}</span><h3>${w.t}</h3></div></${on?'button':'div'}>`;};
 $('#track').innerHTML=WORKS.map((w,n)=>`<li>${poster(w,n<4)}</li>`).join('');
 const YEARS=[...new Set(WORKS.map(w=>w.w.slice(0,4)))].sort().reverse();
 $('#grid').innerHTML=YEARS.map(y=>`<section class="yearsec" data-y="${y}"><h2>${y}</h2><ul class="grid">`+
@@ -515,28 +554,39 @@ document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.grid li,.yearsec h2,.block,.reel-head,.cta .wrap,.state p,.page h1,.page .sub').forEach(el=>{
   el.classList.add('rv');
-  if(el.matches('.grid li')){const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',(i%2)*0.08+'s');}
+  if(el.matches('.grid li')){const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',(i%3)*0.07+'s');}
   io.observe(el);
 });
 
 /* 영상 보기: 영상이 있는 프로젝트를 누르면 창이 열립니다 */
 const player=$('#player'),frame=$('#player-frame'),tabs=$('#player-tabs');
+const pimg=$('#player-img'),photos=$('#player-photos');
+function mark(){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));photos.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function play(w,n){
+  mark();pimg.hidden=true;frame.hidden=false;
   frame.src='https://drive.google.com/file/d/'+w.v[n].id+'/preview';
-  tabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  tabs.children[n].setAttribute('aria-pressed','true');
+}
+function show(w,n){
+  mark();frame.src='about:blank';frame.hidden=true;pimg.hidden=false;
+  pimg.src=`img/ph/${w.ph}_${n+1}.jpg`;pimg.alt=`${w.t} 현장 사진 ${n+1}`;
+  photos.children[n].setAttribute('aria-pressed','true');
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-play]');if(!b)return;
-  const w=WORKS[+b.dataset.play];
+  const w=WORKS[+b.dataset.play],v=w.v||[];
   $('#player-title').textContent=w.t;
-  tabs.innerHTML=w.v.map((v,i)=>`<button type="button" data-n="${i}">${v.n}</button>`).join('');
+  tabs.innerHTML=v.map((x,i)=>`<button type="button" data-n="${i}">${x.n}</button>`).join('');
   tabs.onclick=ev=>{const t=ev.target.closest('button');if(t)play(w,+t.dataset.n);};
-  tabs.hidden=w.v.length<2;
-  play(w,0);player.showModal();
+  tabs.hidden=v.length<2;
+  photos.innerHTML=Array.from({length:w.p||0},(_,i)=>`<button type="button" data-n="${i}" aria-label="현장 사진 ${i+1} 보기"><img src="img/ph/${w.ph}_${i+1}.jpg" alt="" loading="lazy"></button>`).join('');
+  photos.onclick=ev=>{const t=ev.target.closest('button');if(t)show(w,+t.dataset.n);};
+  photos.hidden=!w.p;
+  v.length?play(w,0):show(w,0);player.showModal();
 });
 $('#player-close').addEventListener('click',()=>player.close());
 player.addEventListener('click',e=>{if(e.target===player)player.close();});
-player.addEventListener('close',()=>{frame.src='about:blank';});
+player.addEventListener('close',()=>{frame.src='about:blank';pimg.removeAttribute('src');});
 
 /* 홈의 프로젝트 넘기기 */
 const track=$('#track');
