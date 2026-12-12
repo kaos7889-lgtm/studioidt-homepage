@@ -120,7 +120,28 @@ button.poster:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .more:hover{background:var(--black);color:var(--white)}
 
 /* 문의 유도 */
-.cta{border-top:1px solid var(--line)}
+.cta{background:var(--navy);color:var(--white)}
+.cta h2{font-size:clamp(28px,4.2vw,64px);line-height:1.2}
+.cta .btn{background:var(--white);color:var(--navy);font-size:18px;padding:20px 40px}
+.cta .btn:hover{background:var(--black);color:var(--white)}
+.cta :focus-visible{outline-color:var(--white)}
+.band{overflow:hidden;border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,36px) 0}
+.band div{display:flex;width:max-content;animation:flow 60s linear infinite}
+.band span{font-family:var(--en);font-style:italic;font-weight:800;font-size:clamp(40px,7vw,112px);line-height:1;letter-spacing:-.03em;padding:0 clamp(18px,2.4vw,40px);color:transparent;-webkit-text-stroke:1.5px var(--navy);white-space:nowrap}
+.band span:nth-child(4n){color:var(--navy)}
+.hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise 1s .18s cubic-bezier(.2,.7,.2,1) both}
+.hero .down{animation:rise 1s .36s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.works li{transition:background-color .3s ease}
+.works li:hover{background:var(--navy)}
+.works li:hover svg{stroke:var(--white)}
+.works li:hover h3{color:var(--white)}
+.works li:hover p{color:#D6DCE6}
+.works li{padding-left:28px!important}
+.poster h3{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.poster:hover h3{transform:translateX(6px)}
+.page h1{font-family:var(--en),Pretendard,sans-serif}
 .cta[hidden]{display:none}
 .cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
 .btn{display:inline-block;font:inherit;font-weight:700;font-size:17px;padding:16px 32px;background:var(--navy);color:var(--white);border:0;text-decoration:none;cursor:pointer}
@@ -258,6 +279,7 @@ button.poster:hover .play{transform:scale(1.12)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .marquee{overflow-x:auto}.marquee ul{animation:none}
+  .band div,.hero h1,.hero p,.hero .down{animation:none}
   .hero-bg i{animation:none}.hero-bg i:first-child{opacity:1}
   .js .rv{opacity:1;transform:none;transition:none}
   .poster img,.poster .play{transition:none}
@@ -287,7 +309,7 @@ button.poster:hover .play{transform:scale(1.12)}
       <div class="hero-bg" aria-hidden="true"><i style="background-image:url(img/hero/1.jpg)"></i><i style="background-image:url(img/hero/2.jpg)"></i><i style="background-image:url(img/hero/3.jpg)"></i><i style="background-image:url(img/hero/4.jpg)"></i><i style="background-image:url(img/hero/5.jpg)"></i></div>
       <div class="wrap hero-in">
       <h1>STUDIO IDT</h1>
-      <p>아이디어를 영상으로 만드는<br>미디어 콘텐츠 제작사, 스튜디오IDT입니다</p>
+      <p>아이디어가 화면이 되는 순간까지.<br>기획·촬영·편집·현장 운영, 한 팀이 끝까지 함께합니다</p>
       <a class="down" href="#home" id="down">아래로 내려 보기</a>
       </div>
     </section>
@@ -296,21 +318,23 @@ button.poster:hover .play{transform:scale(1.12)}
       <b class="w1">Idea</b>
       <div class="mid">
         <b class="w2">Design</b>
-        <p>클라이언트가 원하는 아이디어를 제시하고, 보는 사람이 끌리도록 디자인하고, 메시지가 분명히 남도록 생각합니다. 기획부터 촬영, 편집, 행사 당일 운영까지 한 팀이 합니다.</p>
+        <p>좋은 영상은 ‘무엇을 말할지’에서 시작합니다. 스튜디오IDT는 먼저 아이디어를 제안하고, 눈이 머무는 화면을 디자인하고, 메시지가 남도록 끝까지 고민합니다.</p>
       </div>
       <b class="w3">Thinking</b>
     </section>
 
+    <div class="band" aria-hidden="true"><div><span>Idea</span><span>Design</span><span>Thinking</span><span>Studio IDT</span><span>Idea</span><span>Design</span><span>Thinking</span><span>Studio IDT</span><span>Idea</span><span>Design</span><span>Thinking</span><span>Studio IDT</span><span>Idea</span><span>Design</span><span>Thinking</span><span>Studio IDT</span></div></div>
+
     <section class="reel">
       <div class="wrap reel-head">
-        <h2>최근 프로젝트</h2>
+        <h2>지금, 스튜디오IDT가 만든 장면들</h2>
         <div class="arrows">
           <button type="button" id="prev" aria-label="이전 프로젝트">‹</button>
           <button type="button" id="next" aria-label="다음 프로젝트">›</button>
         </div>
       </div>
       <ul class="track" id="track" tabindex="0" aria-label="최근 프로젝트 목록, 좌우 화살표 키로 넘길 수 있습니다"></ul>
-      <div class="wrap"><a class="more" href="#project">프로젝트 더 보기</a></div>
+      <div class="wrap"><a class="more" href="#project">전체 프로젝트 보기</a></div>
     </section>
     <section class="wrap home-more" id="home-more"></section>
   </div>
@@ -319,19 +343,19 @@ button.poster:hover .play{transform:scale(1.12)}
   <div data-view="about" hidden>
     <section class="page wrap">
       <h1>ABOUT</h1>
-      <p class="sub">콘텐츠부터 클라이언트, 제작사, 소비자까지 고려하는 종합 미디어 콘텐츠 제작 회사입니다</p>
+      <p class="sub">아이디어에서 현장까지. 콘텐츠와 클라이언트, 그리고 보는 사람을 함께 생각하는 미디어 콘텐츠 제작사입니다</p>
 
       <ul class="idt">
-        <li><b>I</b><div><strong>Idea</strong><p>클라이언트가 원하는 아이디어를 제시합니다.</p></div></li>
-        <li><b>D</b><div><strong>Design</strong><p>보는 사람들이 매력적으로 느끼도록 디자인합니다.</p></div></li>
-        <li><b>T</b><div><strong>Thinking</strong><p>콘텐츠에 담긴 메시지가 분명하게 전해지도록 구성합니다.</p></div></li>
+        <li><b>I</b><div><strong>Idea</strong><p>먼저 묻고, 먼저 제안합니다. 원하는 것을 넘어 필요한 아이디어를 꺼냅니다.</p></div></li>
+        <li><b>D</b><div><strong>Design</strong><p>눈이 먼저 반응하는 화면을 만듭니다. 한 장면도 허투루 두지 않습니다.</p></div></li>
+        <li><b>T</b><div><strong>Thinking</strong><p>보고 난 뒤에 남는 것을 생각합니다. 메시지가 또렷이 전해지도록 구성합니다.</p></div></li>
       </ul>
 
       <div class="block two">
         <h2>미디어 콘텐츠의 바다에서</h2>
         <div>
-          <p>우리는 미디어 콘텐츠의 바다 속에서 헤엄치고 있습니다. 눈을 뜨고 감을 때까지, 혹은 잠을 자면서도 미디어 콘텐츠의 파도 속에서 살고 있습니다. 다양한 미디어 콘텐츠를 통해 우리는 많은 가치를 만들어 내고, 찾아가고 있습니다.</p>
-          <p>스튜디오IDT는 생각하고 또 생각해서, 가장 알맞은 해결책을 콘텐츠로 내놓는 기업이 되겠습니다.</p>
+          <p>눈을 뜨는 순간부터 잠들 때까지, 우리는 미디어 콘텐츠의 바다 위에 있습니다. 수많은 영상이 파도처럼 스쳐 지나가는 그 바다에서, 끝내 기억에 남는 것은 잘 만든 한 편입니다.</p>
+          <p>스튜디오IDT는 생각하고 또 생각합니다. 그리고 가장 알맞은 답을 콘텐츠로 내놓습니다.</p>
         </div>
       </div>
 
@@ -360,8 +384,8 @@ button.poster:hover .play{transform:scale(1.12)}
   <!-- 프로젝트 -->
   <div data-view="project" hidden>
     <section class="page wrap">
-      <h1>프로젝트</h1>
-      <p class="sub">스튜디오IDT의 프로젝트를 만나보세요</p>
+      <h1>PROJECT</h1>
+      <p class="sub">기획부터 현장까지, 스튜디오IDT가 함께한 순간들입니다</p>
 
       <div class="years" role="group" aria-label="연도" id="years"></div>
       <div id="grid"></div>
@@ -393,8 +417,8 @@ button.poster:hover .play{transform:scale(1.12)}
   <!-- 문의 -->
   <div data-view="contact" hidden>
     <section class="page wrap">
-      <h1>프로젝트 문의</h1>
-      <p class="sub">스튜디오IDT와 함께 프로젝트를 시작해 보세요</p>
+      <h1>CONTACT</h1>
+      <p class="sub">아이디어만 있어도 괜찮습니다. 어떤 단계든 편하게 말씀해 주세요</p>
 
       <div class="ask">
         <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -446,7 +470,7 @@ button.poster:hover .play{transform:scale(1.12)}
 
   <section class="cta" id="cta">
     <div class="wrap">
-      <h2>스튜디오IDT와 함께할 프로젝트가 있으신가요?</h2>
+      <h2>다음 장면,<br>스튜디오IDT와 함께 만들어 볼까요?</h2>
       <a class="btn" href="#contact">프로젝트 문의하기</a>
     </div>
   </section>
@@ -498,7 +522,7 @@ const WORKS=[
   {n:"공간 가이드",id:"1bapPK3QCBf6NsI4w9phWJFg3hIq2ZgpT"},
   {n:"하이라이트 1 · 시그니처 프로그램",id:"1E3xjLZt6MuIryLMgPQCADhTlOll1WfsQ"},
   {n:"하이라이트 2 · 브런치 애프터워크 클래스",id:"1B5wEpLf7ShTl-jXVmZIEROC0-dpXvTL2"}]},
- {t:"종근당 케펨 프로모션",c:"종근당",w:"2026.06",i:"kfem",k:["행사영상 제작","VJ","스케치 영상","사진"],v:[
+ {t:"종근당 케펨 프로모션",c:"종근당",w:"2026.06",i:"kfem",p:6,ph:"kfem",k:["행사영상 제작","VJ","스케치 영상","사진"],v:[
   {n:"하이라이트 영상",id:"1DC5ioNtzS3MHAMWdaeWILspOjG0TubWO"},
   {n:"오프닝 영상",id:"1P5E4xt0TuEaold1SVHbHbkGmWsrAIgK3"}]},
  {t:"2026 로컬뿌리다 스케치",c:"",w:"2026.06",i:"local",k:["스케치 영상"],v:[
@@ -509,15 +533,16 @@ const WORKS=[
   {n:"인문토크쇼",id:"1IcBthWlQ1P4x0oIziaRYY9NNMs0sJLRv"}]},
  {t:"동구 문화유산야행 디오라마 영상",c:"",w:"2026.04",i:"yahaeng",k:["AI · 애니메이션"],v:[
   {n:"디오라마 영상",id:"1aEm4wxc_6m0pZSB0_XXULZy7r5l7bNko"}]},
- {t:"2025 K콘텐츠 엑스포 사우디아라비아 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.07.22 ~ 2025.07.24",i:"p14_2",k:["VJ·중계"]},
- {t:"2025 K콘텐츠 엑스포 튀르키예 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.08.03 ~ 2025.08.05",i:"p15_2",k:["VJ·중계"]},
+ {t:"서부산 영상미디어센터 개관식",c:"",w:"2025.12",i:"wb",k:["행사영상 제작"],p:3,ph:"wb"},
+ {t:"2025 K콘텐츠 엑스포 사우디아라비아 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.07.22 ~ 2025.07.24",i:"p14_2",p:6,ph:"sa",k:["VJ·중계"]},
+ {t:"2025 K콘텐츠 엑스포 튀르키예 B2C 콘서트",c:"한국콘텐츠진흥원",w:"2025.08.03 ~ 2025.08.05",i:"p15_2",p:6,ph:"tr",k:["VJ·중계"]},
  {t:"김대중컨벤션센터 20주년 기념식",c:"광주관광공사",w:"2025.10",i:"p19_1",k:["스팟·타이틀","AI·애니메이션","VJ·중계"]},
- {t:"2025 국가 정신건강 인식개선 캠페인 ‘마주해요’",c:"국립정신건강센터",w:"2025.10 ~ 2025.11",i:"p20_2",k:["AI·애니메이션","VJ·중계","행사 스케치"]},
+ {t:"2025 국가 정신건강 인식개선 캠페인 ‘마주해요’",c:"국립정신건강센터",w:"2025.10 ~ 2025.11",i:"p20_2",p:6,ph:"maju",k:["AI·애니메이션","VJ·중계","행사 스케치"]},
  {t:"이노뎁(주) 프로젝트 영상",c:"이노뎁(주)",w:"2025.01 ~ 2025.04",i:"p10_1",k:["홍보영상"]},
  {t:"‘증인: 국경을 넘어’ 전시 홍보영상",c:"5.18민주화운동기록관",w:"2025.05",i:"p11_1",k:["홍보영상","행사 스케치"]},
  {t:"2025 광주 에이스페어 스팟영상",c:"광주관광공사",w:"2025.07",i:"p13_1",k:["스팟·타이틀"]},
  {t:"2025 나주 글로벌 에너지 포럼",c:"나주시",w:"2025.09 ~ 2025.10",i:"p17_1",k:["스팟·타이틀","행사 스케치"]},
- {t:"제11회 부산 창업 아이디어 경진대회",c:"엔젤투자협회",w:"2025.08 ~ 2025.10",i:"p16_1",k:["홍보영상","행사 스케치","VJ·중계"]},
+ {t:"제11회 부산 창업 아이디어 경진대회",c:"엔젤투자협회",w:"2025.08 ~ 2025.10",i:"p16_1",p:4,ph:"busan",k:["홍보영상","행사 스케치","VJ·중계"]},
  {t:"이투데이 창립 15주년 오프닝 영상",c:"이투데이",w:"2025.10",i:"p18_1",k:["스팟·타이틀"]},
  {t:"2025 반얀트리 호텔 풀파티",c:"유피라운지",w:"2025.05",i:"p12_2",k:["홍보영상","행사 스케치"]}
 ];
@@ -596,7 +621,7 @@ $('#next').addEventListener('click',()=>step(1));
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 
 /* 화면 바꾸기: #home, #about, #project, #contact */
-const TITLES={home:'스튜디오IDT | 영상 제작',about:'ABOUT | 스튜디오IDT',project:'프로젝트 | 스튜디오IDT',contact:'프로젝트 문의 | 스튜디오IDT'};
+const TITLES={home:'스튜디오IDT | 영상 제작',about:'ABOUT | 스튜디오IDT',project:'PROJECT | 스튜디오IDT',contact:'CONTACT | 스튜디오IDT'};
 function route(){
   const v=TITLES[location.hash.slice(1)]?location.hash.slice(1):'home';
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
